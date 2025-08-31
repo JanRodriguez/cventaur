@@ -1,0 +1,485 @@
+{
+	"info": {
+		"_postman_id": "0beffa76-cd90-46cf-aac7-dc1d99011d7c",
+		"name": "CVentaur-DB",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "createCollection",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"sub\": \"{{user_id}}\",\n\t\"collection\": {\n\t\t\"name\": \"Pamplinas detector\",\n\t\t\"description\": \"Hello, this is the first description\",\n\t\t\"model\": {\n\t\t\t\"tags\": [\n\t\t\t\t\"5eb3eb9f0922121d181a32f3\"\n\t\t\t]\n\t\t}\n\t}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{db_server}}/collections/",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"collections",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getCollectionsByOwner",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{db_server}}/collections/owner/auth0|5e73998556ad500c91724641?sub=auth0|5e73998556ad500c91724641",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"collections",
+						"owner",
+						"auth0|5e73998556ad500c91724641"
+					],
+					"query": [
+						{
+							"key": "sub",
+							"value": "auth0|5e73998556ad500c91724641"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "deleteCollection",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"sub\": \"{{user_id}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{db_server}}/collections/{{collection_id}}",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"collections",
+						"{{collection_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getBaseCollections",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{db_server}}/collections/base",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"collections",
+						"base"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createTag",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"tag\": {\n\t\t\"className\": \"Orange\"\n\t}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{db_server}}/tags",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"tags"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getAllTags",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{db_server}}/tags/",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"tags",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createJob",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "e03fce46-193e-4fb8-a26f-b9dba522ba46",
+						"exec": [
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);",
+							"    pm.environment.set(\"job_id\", pm.response.json().data.job._id);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {}
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Host",
+						"type": "text",
+						"value": "192.168.1.38",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"sub\": \"{{user_id}}\",\n\t\"numImages\": 4\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{db_server}}/collections/{{collection_id}}/jobs",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"collections",
+						"{{collection_id}}",
+						"jobs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getJobs",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{db_server}}/collections/{{collection_id}}/jobs?sub={{user_id}}&confirmed=true",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"collections",
+						"{{collection_id}}",
+						"jobs"
+					],
+					"query": [
+						{
+							"key": "sub",
+							"value": "{{user_id}}"
+						},
+						{
+							"key": "confirmed",
+							"value": "true"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getNextJobs",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{db_server}}/jobs/next?numJobs=1",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"jobs",
+						"next"
+					],
+					"query": [
+						{
+							"key": "numJobs",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "updateJob",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{db_server}}/jobs/{{job_id}}",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"jobs",
+						"{{job_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getValidations",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{db_server}}/validations/job/{{job_id}}?sub={{user_id}}",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"validations",
+						"job",
+						"{{job_id}}"
+					],
+					"query": [
+						{
+							"key": "sub",
+							"value": "{{user_id}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getNextExports",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{db_server}}/exports/next?numExports=1",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"exports",
+						"next"
+					],
+					"query": [
+						{
+							"key": "numExports",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createExport",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"jobIds\": [\"5ed7c4199fb58855638f90d6\"],\n    \"collectionId\": \"{{collection_id}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{db_server}}/exports/",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"exports",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "updateExport",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"exportChanges\": {\n        \"state\": \"waiting\"\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{db_server}}/exports/{{export_id}}",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"exports",
+						"{{export_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getExportsByCollection",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{db_server}}/exports/collection/{{collection_id}}",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"exports",
+						"collection",
+						"{{collection_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createModel",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"sub\": \"{{user_id}}\",\n    \"collectionId\": \"{{collection_id}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{db_server}}/models/collection/{{collection_id}}",
+					"host": [
+						"{{db_server}}"
+					],
+					"path": [
+						"models",
+						"collection",
+						"{{collection_id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"id": "b2d207a9-8e88-43b7-9d35-609393ac44a9",
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"id": "70cbc378-1031-4a9d-8b8c-b85d98b79be4",
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"protocolProfileBehavior": {}
+}

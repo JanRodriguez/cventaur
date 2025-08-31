@@ -1,0 +1,536 @@
+{
+	"info": {
+		"_postman_id": "9c87fd01-85ab-4971-8db8-aaaf810661a3",
+		"name": "CVentaur-Main",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "createCollection",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "a3085faf-669b-42c9-a06e-b2dd7c22ad2d",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "9310e7f3-a68a-40c4-9780-1e8c9119ecac",
+						"exec": [
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([201,202]);",
+							"    pm.environment.set(\"collection_id\", pm.response.json().data.collection._id);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"collection\": {\n\t\t\"name\": \"YOLOv3\",\n\t\t\"description\": \"A detector for apples\",\n\t\t\"isPublic\": true,\n\t\t\"tags\": [\n\t\t\t\"5ebaa9317b81620c6f584334\"\n\t\t],\n\t\t\"isBase\": true\n\t}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{main_server}}/collections",
+					"host": [
+						"{{main_server}}"
+					],
+					"path": [
+						"collections"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "addResources",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "images",
+							"type": "file",
+							"src": "/home/jan/tfg/code/ai_server/hololens/train/images/image (1).jpg"
+						},
+						{
+							"key": "annotations",
+							"type": "file",
+							"src": "/home/jan/tfg/code/ai_server/hololens/train/annotations/image (1).xml"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{ai_server}}/collections/{{collection_id}}/resources",
+					"host": [
+						"{{ai_server}}"
+					],
+					"path": [
+						"collections",
+						"{{collection_id}}",
+						"resources"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "deleteCollection",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{main_server}}/collections/{{collection_id}}",
+					"host": [
+						"{{main_server}}"
+					],
+					"path": [
+						"collections",
+						"{{collection_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "predict",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "images",
+							"type": "file",
+							"src": [
+								"/home/jan/tfg/code/ai_server/hololens/validation/images/image (242).jpg",
+								"/home/jan/tfg/code/ai_server/hololens/validation/images/image (243).jpg",
+								"/home/jan/tfg/code/ai_server/hololens/validation/images/image (244).jpg",
+								"/home/jan/tfg/code/ai_server/hololens/validation/images/image (245).jpg"
+							]
+						}
+					]
+				},
+				"url": {
+					"raw": "{{main_server}}/collections/{{collection_id}}/predict",
+					"host": [
+						"{{main_server}}"
+					],
+					"path": [
+						"collections",
+						"{{collection_id}}",
+						"predict"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getCollectionsByOwner",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{main_server}}/collections/owner/auth0|5e73998556ad500c91724641",
+					"host": [
+						"{{main_server}}"
+					],
+					"path": [
+						"collections",
+						"owner",
+						"auth0|5e73998556ad500c91724641"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getTokenAuthTest",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "00e467d6-8b67-40d8-8a52-21a374cb2c46",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"    let access_token = pm.response.json().access_token",
+							"    pm.environment.set(\"token\", access_token);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"client_id\":\"7aBMMsyCCptZhE0aCvqkS4Uk7PpLbQVw\",\n\t\"client_secret\":\"xTLTtM3bmTiuEVCC-UHqMTi0a9mRAF-e71Unrmhxne8V-P18FRNQfakHFsW78l6d\",\n\t\"audience\":\"https://dev-2c08sgwe.eu.auth0.com/api/v2/\",\n\t\"grant_type\":\"client_credentials\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://dev-2c08sgwe.eu.auth0.com/oauth/token",
+					"protocol": "https",
+					"host": [
+						"dev-2c08sgwe",
+						"eu",
+						"auth0",
+						"com"
+					],
+					"path": [
+						"oauth",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getBaseCollections",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{main_server}}/collections/base",
+					"host": [
+						"{{main_server}}"
+					],
+					"path": [
+						"collections",
+						"base"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getAllTags",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{main_server}}/tags",
+					"host": [
+						"{{main_server}}"
+					],
+					"path": [
+						"tags"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createTag",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"tag\": {\n\t\t\"className\": \"sun\"\n\t}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{main_server}}/tags",
+					"host": [
+						"{{main_server}}"
+					],
+					"path": [
+						"tags"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createJob",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "e1baacf7-ee9b-4791-b520-b1ecba85d082",
+						"exec": [
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([201,202]);",
+							"    pm.environment.set(\"job_id\", pm.response.json().data.job._id);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "images",
+							"type": "file",
+							"src": [
+								"/home/jan/tfg/code/main_server/fruits/validation/images/apple_77.jpg",
+								"/home/jan/tfg/code/main_server/fruits/validation/images/apple_78.jpg",
+								"/home/jan/tfg/code/main_server/fruits/validation/images/banana_82.jpg",
+								"/home/jan/tfg/code/main_server/fruits/validation/images/mixed_23.jpg",
+								"/home/jan/tfg/code/main_server/fruits/validation/images/mixed_24.jpg",
+								"/home/jan/tfg/code/main_server/fruits/validation/images/orange_78.jpg"
+							]
+						}
+					]
+				},
+				"url": {
+					"raw": "{{main_server}}/collections/{{collection_id}}/jobs",
+					"host": [
+						"{{main_server}}"
+					],
+					"path": [
+						"collections",
+						"{{collection_id}}",
+						"jobs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getJobs",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{main_server}}/collections/{{collection_id}}/jobs?confirmed=true&sub={{user_id}}",
+					"host": [
+						"{{main_server}}"
+					],
+					"path": [
+						"collections",
+						"{{collection_id}}",
+						"jobs"
+					],
+					"query": [
+						{
+							"key": "confirmed",
+							"value": "true"
+						},
+						{
+							"key": "sub",
+							"value": "{{user_id}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getValidations",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "33dcc7d1-2c36-4997-aa69-d0a218c80ddd",
+						"exec": [
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200]);",
+							"    pm.environment.set(\"image_id\", pm.response.json().data.validations[0].image);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{main_server}}/validations/job/{{job_id}}",
+					"host": [
+						"{{main_server}}"
+					],
+					"path": [
+						"validations",
+						"job",
+						"{{job_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getJobImage",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{main_server}}/collections/{{collection_id}}/jobs/{{job_id}}/images/{{image_id}}",
+					"host": [
+						"{{main_server}}"
+					],
+					"path": [
+						"collections",
+						"{{collection_id}}",
+						"jobs",
+						"{{job_id}}",
+						"images",
+						"{{image_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createExport",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "bad29dc9-e050-4b9c-9f59-ce6ba7331191",
+						"exec": [
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([201,202]);",
+							"    pm.environment.set(\"export_id\", pm.response.json().data.export._id);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"jobIds\": [\"5ed7c4199fb58855638f90d6\",\"5ee8d3cb08c92839efe63e41\"],\n    \"collectionId\": \"{{collection_id}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{main_server}}/exports",
+					"host": [
+						"{{main_server}}"
+					],
+					"path": [
+						"exports"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getExportsByCollection",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{main_server}}/exports/collection/{{collection_id}}",
+					"host": [
+						"{{main_server}}"
+					],
+					"path": [
+						"exports",
+						"collection",
+						"{{collection_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createModel",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "model",
+							"type": "file",
+							"src": "/home/jan/tfg/code/main_server/fruits/models/detection_model-ex-034--loss-0004.104.h5"
+						},
+						{
+							"key": "config",
+							"type": "file",
+							"src": "/home/jan/tfg/code/main_server/fruits/json/detection_config.json"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{main_server}}/models/collection/{{collection_id}}",
+					"host": [
+						"{{main_server}}"
+					],
+					"path": [
+						"models",
+						"collection",
+						"{{collection_id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"id": "06c8f731-3c81-4c17-82e2-83232c86a204",
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"id": "e9f80cd9-c48d-43e9-ac57-e614d6606a84",
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"protocolProfileBehavior": {}
+}

@@ -1,0 +1,9 @@
+collections
+__pycache__
+hololens
+fruits
+lib
+lib64
+bin
+include
+pyvenv.cfg
